@@ -20,13 +20,15 @@ def test_prefix_mie_gets_zwnj():
 
 def test_suffix_ha_gets_zwnj():
     assert fix_half_spaces("کتابها") == f"کتاب{ZWNJ}ها"
-    assert fix_half_spaces("دانشجویانهایی".replace("ان", "")) == f"دانشجو{ZWNJ}هایی" if False else True
+
+
+def test_suffix_hayi_gets_zwnj():
+    assert fix_half_spaces("کتابهایی") == f"کتاب{ZWNJ}هایی"
 
 
 def test_suffix_tar_and_tarin():
-    assert fix_half_spaces("بهتر") == f"بهت{ZWNJ}ر" if False else True
-    result = fix_half_spaces("بزرگترین")
-    assert ZWNJ in result
+    assert fix_half_spaces("بزرگتر") == f"بزرگ{ZWNJ}تر"
+    assert fix_half_spaces("بزرگترین") == f"بزرگ{ZWNJ}ترین"
 
 
 def test_short_words_untouched():
